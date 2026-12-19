@@ -1,63 +1,82 @@
-# 🎓 Student Interview Trainer using Generative AI
+# Smartphone Finder
 
-## 📖 Overview
+A Streamlit app that ranks smartphone catalog entries against a user's budget and priorities. Filter by operating system, minimum RAM, and storage, then choose whether recommendations should favor everyday value, photography, gaming, or battery life.
 
-Student Interview Trainer is a Generative AI-powered application designed to help students prepare for interviews effectively. The system generates interview questions, evaluates responses, and provides personalized feedback to improve communication and technical skills.
+## Features
 
-This project leverages AI technologies to simulate real interview scenarios, enabling users to practice and gain confidence before attending actual interviews.
+- Filter the catalog by maximum price, OS, RAM, and storage.
+- Rank eligible phones with usage-specific feature weights.
+- Explain the relative match score and display the phone specifications used.
+- Upload a CSV catalog to replace the bundled sample data.
+- Handle invalid catalog columns and empty results with clear messages.
 
-## 🚀 Features
-
-* AI-generated interview questions
-* Personalized feedback and suggestions
-* Interactive interview practice
-* Technical and HR interview preparation
-* User-friendly interface
-* Real-time response evaluation
-
-## 🛠️ Technologies Used
-
-* Python
-* Generative AI
-* Jupyter Notebook
-* NLP (Natural Language Processing)
-* Machine Learning
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-Student-Interview-Trainer-GenAI/
-│
-├── SIT_GEN_AI_.ipynb
-├── README.md
-└── requirements.txt
+.
+├── app.py
+├── data/
+│   └── phones.csv       # Fictional sample entries for demonstration
+├── requirements.txt
+└── README.md
 ```
 
-## ▶️ How to Run
+## Requirements
+
+- Python 3.10 or newer
+- The bundled demo works offline after installing Python packages.
+
+## Run locally
+
+Create and activate a virtual environment:
 
 ```bash
-pip install -r requirements.txt
-jupyter notebook
+python -m venv .venv
 ```
 
-Open `SIT_GEN_AI_.ipynb` and run the cells sequentially.
+Windows PowerShell:
 
-## 🎯 Applications
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-* Campus Placement Preparation
-* Technical Interview Practice
-* HR Interview Training
-* Communication Skill Development
+macOS or Linux:
 
-## 🔮 Future Enhancements
+```bash
+source .venv/bin/activate
+```
 
-* Voice-based interview simulation
-* Resume analysis and feedback
-* Multi-language support
-* Performance tracking dashboard
+Install dependencies and launch Streamlit:
 
-## 👩‍💻 Author
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-  Siva Ranjani
+Open the local URL printed in the terminal, usually `http://localhost:8501`.
 
+## Upload your own catalog
 
+Use the CSV uploader in the sidebar. The file must contain these columns:
+
+| Column | Meaning |
+| --- | --- |
+| `model` | Phone model name |
+| `brand` | Manufacturer or brand |
+| `price` | Price in one consistent currency |
+| `os` | Operating system, such as Android or iOS |
+| `ram_gb` | RAM in gigabytes |
+| `storage_gb` | Storage in gigabytes |
+| `camera_mp` | Main camera resolution in megapixels |
+| `battery_mah` | Battery capacity in mAh |
+| `rating` | Catalog rating from 0 to 5 |
+
+The app filters first, then calculates relative feature scores across the eligible rows. The score is specific to the uploaded catalog and selected filters; it is not a benchmark or a guarantee of real-world performance.
+
+## Demo data
+
+`data/phones.csv` uses fictional brands and sample specifications so the app runs without an external dataset. Replace it with a verified catalog before using it to compare real phones. Prices and specifications are not current product advice.
+
+## Author
+
+Siva Ranjani
